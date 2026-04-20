@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clients</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <a href="/clients" class="nav-link">Clients</a>
+      <a href="/contacts" class="nav-link">Contacts</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1 class="section-heading">Clients</h1>
+
+    <p><a href="/clients/create" class="action-link">Create new client</a></p>
+
+    <% if (!clients || clients.length === 0) { %>
+      <p>No client(s) found.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th class="left">Name</th>
+            <th class="left">Client code</th>
+            <th class="center">Number of linked contacts</th>
+            <th class="left">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% clients.forEach(function(client) { %>
+            <tr>
+              <td class="left"><%= client.name %></td>
+              <td class="left"><%= client.client_code %></td>
+              <td class="center"><%= client.contact_count %></td>
+              <td class="left">
+                <a href="/clients/<%= client.id %>/edit">Edit</a>
+                <span> | </span>
+                <form class="inline-form" action="/clients/<%= client.id %>/delete" method="post">
+                  <button type="submit" class="link-button delete-btn" data-confirm="Delete this client?">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+  <script src="/js/app.js"></script>
+</body>
+</html>

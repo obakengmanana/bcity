@@ -1,0 +1,24 @@
+{
+  "name": "binary-city-assessment",
+  "version": "1.0.0",
+  "description": "Simple client-contact CRUD app with Express, SQLite, and EJS.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "init-db": "node scripts/init-db.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [
+    "express",
+    "sqlite3",
+    "ejs",
+    "crud"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}

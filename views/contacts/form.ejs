@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <a href="/clients" class="nav-link">Clients</a>
+      <a href="/contacts" class="nav-link">Contacts</a>
+    </nav>
+  </header>
+  <main class="container">
+<h1 class="section-heading"><%= title %></h1>
+
+<% if (errors && errors.length > 0) { %>
+  <div class="error-box">
+    <p>Please fix the following:</p>
+    <ul>
+      <% errors.forEach(function(error) { %>
+        <li><%= error %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<div class="tabs">
+  <button type="button" class="tab-btn <%= activeTab === 'general' ? 'active' : '' %>" data-target="general">General</button>
+  <button type="button" class="tab-btn <%= activeTab === 'clients' ? 'active' : '' %>" data-target="clients">Client(s)</button>
+</div>
+<script id="contact-meta" type="application/json"><%- JSON.stringify({ existingEmails: existingEmails || [] }) %></script>
+
+<form action="<%= action %>" method="POST" id="contact-form" data-validate="contact">
+  <section id="tab-general" class="tab-panel <%= activeTab === 'general' ? 'active' : '' %>">
+    <div class="form-row">
+      <label for="name">Name *</label>
+      <input type="text" id="name" name="name" value="<%= contact.name || '' %>" />
+    </div>
+    <div class="form-row">
+      <label for="surname">Surname *</label>
+      <input type="text" id="surname" name="surname" value="<%= contact.surname || '' %>" />
+    </div>
+    <div class="form-row">
+      <label for="email">Email address *</label>
+      <input type="text" id="email" name="email" value="<%= contact.email || '' %>" />
+    </div>
+  </section>
+
+  <section id="tab-clients" class="tab-panel <%= activeTab === 'clients' ? 'active' : '' %>">
+    <h2>Linked clients</h2>
+    <% if (!linkedClients || linkedClients.length === 0) { %>
+      <p>No contact(s) found.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th class="left">Client name</th>
+            <th class="left">Client code</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% linkedClients.forEach(function(client) { %>
+            <tr>
+              <td class="left"><%= client.name %></td>
+              <td class="left"><%= client.client_code %></td>
+              <td class="left">
+                <% if (contact.id) { %>
+                  <button type="submit" class="link-button unlink-btn" formaction="/contacts/<%= contact.id %>/clients/<%= client.id %>/unlink" formmethod="POST" data-confirm="Unlink this client?">Unlink</button>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+
+    <h2>Link existing clients</h2>
+    <% if (!availableClients || availableClients.length === 0) { %>
+      <p>No clients available to link.</p>
+    <% } else { %>
+      <div class="form-row">
+        <label for="client_ids">Select clients</label>
+        <select id="client_ids" name="client_ids" multiple size="6">
+          <% availableClients.forEach(function(client) { %>
+            <option value="<%= client.id %>"><%= client.name %> - <%= client.client_code %></option>
+          <% }) %>
+        </select>
+      </div>
+    <% } %>
+  </section>
+
+  <div class="form-actions">
+    <button type="submit">Save</button>
+    <a href="/contacts">Back to contacts</a>
+  </div>
+</form>
+  </main>
+  <script src="/js/app.js"></script>
+</body>
+</html>

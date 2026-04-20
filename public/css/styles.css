@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #111111;
+}
+
+.site-header {
+  border-bottom: 1px solid #cccccc;
+  padding: 12px 20px;
+}
+
+.nav-link {
+  margin-right: 16px;
+}
+
+.container {
+  max-width: 980px;
+  margin: 20px auto;
+  padding: 0 16px 24px;
+}
+
+.section-heading {
+  color: #b00000;
+  margin-bottom: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+
+th,
+td {
+  border: 1px solid #bbbbbb;
+  padding: 8px;
+}
+
+.left {
+  text-align: left;
+}
+
+.center {
+  text-align: center;
+}
+
+.form-row {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  padding: 6px;
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+}
+
+select[multiple] {
+  height: auto;
+}
+
+.form-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.error-box {
+  border: 1px solid #b00000;
+  background: #fff5f5;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.tabs {
+  margin-bottom: 10px;
+}
+
+.tab-btn {
+  border: 1px solid #999999;
+  background: #f3f3f3;
+  padding: 7px 12px;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  border-bottom: 2px solid #b00000;
+}
+
+.tab-panel {
+  display: none;
+  border: 1px solid #cccccc;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  color: #0a58ca;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
